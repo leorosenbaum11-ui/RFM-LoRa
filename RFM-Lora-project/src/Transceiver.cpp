@@ -216,6 +216,8 @@ int Transceiver::clean_irq() {
 
         radio.finishTransmit(); //clean up after transmission
 
+        Transceiver::start_listen_irq();
+
         return RADIOLIB_ERR_NONE;
     }
 }

@@ -11,7 +11,7 @@ class Transceiver {
         static const int NSS = 9, IRQ = 5, NRST = 11, BUSY = 10;
         static LR2021 radio;
 
-        static const uint8_t strHeader = 0x3D, locHeader = 0x4E, sensHeader = 0x5F;
+        static constexpr uint8_t strHeader = 0x3D, locHeader = 0x4E, sensHeader = 0x5F;
 
         //flags
         volatile static bool transmittedFlag;
