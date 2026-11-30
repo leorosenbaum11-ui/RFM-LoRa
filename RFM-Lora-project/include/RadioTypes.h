@@ -1,0 +1,55 @@
+#ifndef RADIOTYPES_H
+#define RADIOTYPES_H
+
+#include <Arduino.h>
+
+//different packet types able to be sent
+enum class PacketType : uint8_t {
+    OPEN_TEXT, //Radio - SELF
+    ENCRYPTED_TEXT, //Radio - OTHER
+    LOCATION, //Location - OTHER
+    SENSOR, //Sensor - OTHER
+    ANNOUNCE //Contacts - NEARBY
+};
+
+//different types of payloads
+struct TextPayload {
+    char text;
+};
+
+struct LocationPayload {
+    double lat;
+    double lon;
+    float alt;
+};
+
+struct SensorPayload {
+    float accelX, accelY, accelZ;
+    float magX, magY, magZ;
+    float temp;
+    float humid;
+    float pres;
+};
+
+struct AnnouncePayload {
+    uint8_t publicKey;
+    char callsign;
+};
+
+//full packet structure
+struct IncomingPacket {
+    PacketType type;
+    uint64_t srcNodeId;
+    float rssi;
+    float snr;
+
+    //union so only one type can be sent
+    union {
+        TextPayload text;
+        LocationPayload loc;
+        SensorPayload sens;
+        AnnouncePayload announce;
+    } data;
+};
+
+#endif

@@ -11000,6 +11000,10 @@
 		(uuid "1e92b5ac-c7f3-4b90-94be-ab6ca1a70189")
 	)
 	(no_connect
+		(at 285.75 97.79)
+		(uuid "27dd85de-405f-4808-93a5-478cff1eb0b6")
+	)
+	(no_connect
 		(at 110.49 106.68)
 		(uuid "2a6a95e4-897e-4c5b-b8a6-a717d625b63b")
 	)
@@ -11060,6 +11064,10 @@
 		(uuid "8bf5ced8-9c87-42f9-ac01-86ffa7a1ac15")
 	)
 	(no_connect
+		(at 260.35 115.57)
+		(uuid "a23faa43-b8a7-4807-b4cd-0e985b32a2c1")
+	)
+	(no_connect
 		(at 152.4 100.33)
 		(uuid "a40c7257-3c00-4673-88e2-cbf311301a8c")
 	)
@@ -11098,6 +11106,18 @@
 	(no_connect
 		(at 176.53 107.95)
 		(uuid "d362ccdf-c3f9-4a88-af4f-03d667268289")
+	)
+	(no_connect
+		(at 176.53 100.33)
+		(uuid "deb9da09-c885-4fcd-87dd-dd44bc349ad7")
+	)
+	(no_connect
+		(at 285.75 105.41)
+		(uuid "e2ee3ad3-065a-4442-88fb-8d198b1505cc")
+	)
+	(no_connect
+		(at 285.75 123.19)
+		(uuid "ed4fb8eb-13d5-4798-9a79-607afe6cb00e")
 	)
 	(no_connect
 		(at 71.12 163.83)
@@ -11380,16 +11400,6 @@
 	)
 	(wire
 		(pts
-			(xy 232.41 115.57) (xy 260.35 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ff1f604-df52-41b4-a92d-febe75dc29b9")
-	)
-	(wire
-		(pts
 			(xy 270.51 190.5) (xy 270.51 191.77)
 		)
 		(stroke
@@ -11407,6 +11417,16 @@
 			(type default)
 		)
 		(uuid "120a2953-42ef-48d8-b87c-d89ba902e484")
+	)
+	(wire
+		(pts
+			(xy 217.17 38.1) (xy 222.25 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13befabf-b62e-4905-806f-33788d4c43a9")
 	)
 	(bus
 		(pts
@@ -11510,7 +11530,7 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 63.5) (xy 214.63 146.05)
+			(xy 214.63 38.1) (xy 214.63 146.05)
 		)
 		(stroke
 			(width 0)
@@ -11737,6 +11757,16 @@
 			(type default)
 		)
 		(uuid "5732c030-69cc-47d0-9499-1946e35836f9")
+	)
+	(wire
+		(pts
+			(xy 217.17 78.74) (xy 222.25 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "599620dd-8881-42f8-b98b-a759070000c6")
 	)
 	(wire
 		(pts
@@ -12250,16 +12280,6 @@
 	)
 	(wire
 		(pts
-			(xy 176.53 100.33) (xy 182.88 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b111a204-69ce-4619-ac67-e404f4a3b6fa")
-	)
-	(wire
-		(pts
 			(xy 142.24 114.3) (xy 139.7 114.3)
 		)
 		(stroke
@@ -12327,16 +12347,6 @@
 			(type default)
 		)
 		(uuid "c362145d-46b5-4c64-87ba-5c1f4b48efbc")
-	)
-	(wire
-		(pts
-			(xy 190.5 100.33) (xy 207.01 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c46702c7-4a71-4aee-81a9-f37d86880782")
 	)
 	(wire
 		(pts
@@ -12748,6 +12758,16 @@
 		)
 		(uuid "03fd558a-f45f-4654-9c02-1dfc5999c541")
 	)
+	(label "SD_CS"
+		(at 207.01 100.33 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "07e96797-7e7c-46c7-812f-a553fb9f3af0")
+	)
 	(label "SDA"
 		(at 320.04 104.14 180)
 		(effects
@@ -12787,16 +12807,6 @@
 			(justify left bottom)
 		)
 		(uuid "124b68c2-59e9-4534-8e10-63c50a56cf0c")
-	)
-	(label "P.INTB"
-		(at 234.95 115.57 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1332cf95-0df1-442f-81e7-2a5a608412fc")
 	)
 	(label "{SC.MOSI SC.MISO SC.CLK SC.CS}"
 		(at 245.11 154.94 0)
@@ -12978,16 +12988,6 @@
 		)
 		(uuid "4585f4ae-039a-450f-9c7a-adf24cc25966")
 	)
-	(label "SD_CS"
-		(at 285.75 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "45a11192-028d-4d7f-bac3-1dbdce582c74")
-	)
 	(label "INT_2_XL"
 		(at 215.9 181.61 0)
 		(effects
@@ -13057,16 +13057,6 @@
 			(justify left bottom)
 		)
 		(uuid "572127fb-1d10-4e34-a06e-7ee79ce0e210")
-	)
-	(label "T.BAND"
-		(at 195.58 100.33 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "591b0ee0-0a56-4998-b7be-7a07bac408ef")
 	)
 	(label "INT_1_XL"
 		(at 215.9 179.07 0)
@@ -13220,7 +13210,7 @@
 		(uuid "7f827bb1-668f-4cf1-8683-256ba48952cb")
 	)
 	(label "K.INT"
-		(at 285.75 97.79 0)
+		(at 232.41 115.57 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13358,16 +13348,6 @@
 			(justify right bottom)
 		)
 		(uuid "984a9f15-9e95-44ff-b274-404cb31d216f")
-	)
-	(label "IMU.INT"
-		(at 285.75 105.41 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "98c5d033-e045-414a-b65d-34d1ea2ec5fd")
 	)
 	(label "SD_CS"
 		(at 290.83 185.42 0)
@@ -15101,6 +15081,173 @@
 		)
 	)
 	(symbol
+		(lib_id "SWT0010-015016SSA_REVA:SWT0010-015016SSA_REVA")
+		(at 246.38 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "229bbb22-c584-4a4c-af3a-bed57dae7b6c")
+		(property "Reference" "S1"
+			(at 246.38 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SWT0010-015016SSA_REVA"
+			(at 246.38 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Footprint and Symbol Library:SW_SWT0010-015016SSA_REVA"
+			(at 246.38 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/SWT0010-015016SSA_Global_Connector_Technology.pdf"
+			(at 246.38 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Description" "3.0 x 2.5mm Surface Mount Tactile Switch"
+			(at 246.38 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/SWT0010-015016SSA_Global_Connector_Technology.pdf"
+			(at 246.38 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "MANUFACTURER" "Global Connector Technology"
+			(at 246.38 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "MAXIMUM_PACKAGE_HEIGHT" "1.56mm"
+			(at 246.38 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "MPN" "SWT0010-015016SSA"
+			(at 246.38 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "PARTREV" "A"
+			(at 246.38 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "SOURCE_URL" "https://www.snapeda.com/parts/SWT0010-015016SSA/Global+Connector+Technology/view-part/"
+			(at 246.38 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "STANDARD" "Manufacturer Recommendations"
+			(at 246.38 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(pin "1"
+			(uuid "deb7b2a4-81a3-4060-9969-cdc404ef6389")
+		)
+		(pin "2"
+			(uuid "7f328e37-2825-4f1d-bae7-991ca430802b")
+		)
+		(instances
+			(project "newpcb"
+				(path "/f95ccd17-1e66-4ac0-a70e-856164ff5842"
+					(reference "S1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 125.73 85.09 0)
 		(unit 1)
@@ -15336,88 +15483,6 @@
 			(project "newpcb"
 				(path "/f95ccd17-1e66-4ac0-a70e-856164ff5842"
 					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "2026-11-15_00-27-11:A6S-1104-H")
-		(at 238.76 80.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "335f2628-d648-4a2e-b82f-39a6f0e87acc")
-		(property "Reference" "SW3"
-			(at 259.08 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Value" "A6S-1104-H"
-			(at 259.08 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Footprint" "SW_A6S-1104-H_OMR"
-			(at 238.76 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-			)
-		)
-		(property "Datasheet" "A6S-1104-H"
-			(at 238.76 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 238.76 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "26dc89cf-1d81-4e85-bd4c-118791c1d9e4")
-		)
-		(pin "2"
-			(uuid "7cffab04-fc25-4d3e-8ab7-a6968eb58d4e")
-		)
-		(instances
-			(project "newpcb"
-				(path "/f95ccd17-1e66-4ac0-a70e-856164ff5842"
-					(reference "SW3")
 					(unit 1)
 				)
 			)
@@ -17168,88 +17233,6 @@
 		)
 	)
 	(symbol
-		(lib_id "2026-11-15_00-27-11:A6S-1104-H")
-		(at 16.51 191.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5d5326f0-db19-4c78-90eb-fd344679c729")
-		(property "Reference" "SW2"
-			(at 36.83 181.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Value" "A6S-1104-H"
-			(at 36.83 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-			)
-		)
-		(property "Footprint" "SW_A6S-1104-H_OMR"
-			(at 16.51 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-			)
-		)
-		(property "Datasheet" "A6S-1104-H"
-			(at 16.51 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 16.51 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6a6aac6b-3f7e-4c4e-83d8-39d26669214b")
-		)
-		(pin "2"
-			(uuid "307a989c-337a-403c-9bf8-34ed21a79ad7")
-		)
-		(instances
-			(project "newpcb"
-				(path "/f95ccd17-1e66-4ac0-a70e-856164ff5842"
-					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 148.59 105.41 90)
 		(unit 1)
@@ -17332,7 +17315,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 16.51 191.77 90)
+		(at 41.91 191.77 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17343,7 +17326,7 @@
 		(fields_autoplaced yes)
 		(uuid "5f267688-e43d-4bc1-8ede-223a67ce0137")
 		(property "Reference" "#PWR026"
-			(at 20.32 191.77 0)
+			(at 45.72 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17354,7 +17337,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 11.43 191.77 0)
+			(at 36.83 191.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17364,7 +17347,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 16.51 191.77 0)
+			(at 41.91 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17375,7 +17358,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 16.51 191.77 0)
+			(at 41.91 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17386,7 +17369,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 16.51 191.77 0)
+			(at 41.91 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18815,87 +18798,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 186.69 100.33 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "863d520b-c00a-4f80-89d4-558c3ad824fa")
-		(property "Reference" "R9"
-			(at 187.9601 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "470O"
-			(at 185.4201 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 186.69 102.108 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 186.69 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 186.69 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "efb5f10a-bcf3-42d7-b264-95448415f5ed")
-		)
-		(pin "2"
-			(uuid "d931cf07-7a93-4fef-b3e3-3a64c11b659c")
-		)
-		(instances
-			(project "newpcb"
-				(path "/f95ccd17-1e66-4ac0-a70e-856164ff5842"
-					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Driver_Display:CR2013-MI2120")
 		(at 270.51 175.26 180)
 		(unit 1)
@@ -19334,7 +19236,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 214.63 58.42 90)
+		(at 214.63 33.02 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19345,7 +19247,7 @@
 		(fields_autoplaced yes)
 		(uuid "922da9af-0d58-4ef7-b223-2cb1605f416e")
 		(property "Reference" "J5"
-			(at 219.71 57.1499 90)
+			(at 219.71 31.7499 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19356,7 +19258,7 @@
 			)
 		)
 		(property "Value" "Conn_01x02(JST Vertical)"
-			(at 219.71 59.6899 90)
+			(at 219.71 34.2899 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19367,7 +19269,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
-			(at 214.63 58.42 0)
+			(at 214.63 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19378,7 +19280,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 214.63 58.42 0)
+			(at 214.63 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19389,7 +19291,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 214.63 58.42 0)
+			(at 214.63 33.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19487,6 +19389,90 @@
 			(project "newpcb"
 				(path "/f95ccd17-1e66-4ac0-a70e-856164ff5842"
 					(reference "#PWR028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "2026-11-15_00-27-11:A6S-1104-H")
+		(at 222.25 78.74 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "942d58a1-bc14-44e9-bc24-cae2a350ab11")
+		(property "Reference" "SW4"
+			(at 228.6 57.1499 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "A6S-1104-H"
+			(at 228.6 59.6899 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "SW_A6S-1104-H_OMR"
+			(at 222.25 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "A6S-1104-H"
+			(at 222.25 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 222.25 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "425227e8-470a-4e8b-9417-c90590d5e69d")
+		)
+		(pin "2"
+			(uuid "2e88ef11-c58e-4d7c-92a7-f9c9b8b68ed6")
+		)
+		(instances
+			(project "newpcb"
+				(path "/f95ccd17-1e66-4ac0-a70e-856164ff5842"
+					(reference "SW4")
 					(unit 1)
 				)
 			)
@@ -21971,7 +21957,7 @@
 	)
 	(symbol
 		(lib_id "SWT0010-015016SSA_REVA:SWT0010-015016SSA_REVA")
-		(at 217.17 71.12 90)
+		(at 49.53 191.77 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21979,31 +21965,30 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e9f87e7a-a74d-45d4-b3f9-fb332a4275b5")
-		(property "Reference" "S1"
-			(at 218.44 69.8499 90)
+		(fields_autoplaced yes)
+		(uuid "eb333007-1fe3-446f-b7f8-030e8db6c9a8")
+		(property "Reference" "S2"
+			(at 49.53 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "SWT0010-015016SSA_REVA"
-			(at 218.44 72.3899 90)
+			(at 49.53 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Footprint and Symbol Library:SW_SWT0010-015016SSA_REVA"
-			(at 217.17 71.12 0)
+			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22015,7 +22000,7 @@
 			)
 		)
 		(property "Datasheet" "https://s3.amazonaws.com/snapeda/datasheet/SWT0010-015016SSA_Global_Connector_Technology.pdf"
-			(at 217.17 71.12 0)
+			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22027,7 +22012,7 @@
 			)
 		)
 		(property "Description" "3.0 x 2.5mm Surface Mount Tactile Switch"
-			(at 217.17 71.12 0)
+			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22039,7 +22024,7 @@
 			)
 		)
 		(property "DATASHEET_URL" "https://s3.amazonaws.com/snapeda/datasheet/SWT0010-015016SSA_Global_Connector_Technology.pdf"
-			(at 217.17 71.12 0)
+			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22051,7 +22036,7 @@
 			)
 		)
 		(property "MANUFACTURER" "Global Connector Technology"
-			(at 217.17 71.12 0)
+			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22063,7 +22048,7 @@
 			)
 		)
 		(property "MAXIMUM_PACKAGE_HEIGHT" "1.56mm"
-			(at 217.17 71.12 0)
+			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22075,7 +22060,7 @@
 			)
 		)
 		(property "MPN" "SWT0010-015016SSA"
-			(at 217.17 71.12 0)
+			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22087,7 +22072,7 @@
 			)
 		)
 		(property "PARTREV" "A"
-			(at 217.17 71.12 0)
+			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22099,7 +22084,7 @@
 			)
 		)
 		(property "SOURCE_URL" "https://www.snapeda.com/parts/SWT0010-015016SSA/Global+Connector+Technology/view-part/"
-			(at 217.17 71.12 0)
+			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22111,7 +22096,7 @@
 			)
 		)
 		(property "STANDARD" "Manufacturer Recommendations"
-			(at 217.17 71.12 0)
+			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22122,16 +22107,16 @@
 				(justify bottom)
 			)
 		)
-		(pin "2"
-			(uuid "5e557d4c-dc8f-41d9-a05a-f882f0c85dd1")
-		)
 		(pin "1"
-			(uuid "5e8acbcb-a153-4673-b962-c84a6f96e050")
+			(uuid "85642ad5-ab11-4add-a351-fa4ad1eb2ae4")
+		)
+		(pin "2"
+			(uuid "bd23a628-2f62-422e-9b5f-8dd91472eec9")
 		)
 		(instances
 			(project "newpcb"
 				(path "/f95ccd17-1e66-4ac0-a70e-856164ff5842"
-					(reference "S1")
+					(reference "S2")
 					(unit 1)
 				)
 			)
@@ -22218,7 +22203,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 279.4 80.01 90)
+		(at 254 80.01 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22229,7 +22214,7 @@
 		(fields_autoplaced yes)
 		(uuid "ecbce72c-73ae-4eb5-85fa-0704a830b0cf")
 		(property "Reference" "#PWR044"
-			(at 285.75 80.01 0)
+			(at 260.35 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22240,7 +22225,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 283.21 80.0099 90)
+			(at 257.81 80.0099 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22251,7 +22236,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 279.4 80.01 0)
+			(at 254 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22262,7 +22247,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 279.4 80.01 0)
+			(at 254 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22273,7 +22258,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 279.4 80.01 0)
+			(at 254 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

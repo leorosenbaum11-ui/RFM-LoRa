@@ -1,5 +1,11 @@
 #include "Transceiver.h"
 
+LR2021 Transceiver::radio = nullptr;
+volatile bool Transceiver::transmittedFlag = false;
+volatile bool Transceiver::receivedFlag = false;
+volatile bool Transceiver::transmitting = false;
+int Transceiver::transmissionState = RADIOLIB_ERR_NONE;
+
 void Transceiver::setFlag(void) {
     if(transmitting == false)
     {
@@ -11,21 +17,8 @@ void Transceiver::setFlag(void) {
     }
 }
 
-void Transceiver::printStats(void) {
-    //print received signal strength index
-    Serial.print(F("LR2021 RSSI: "));
-    Serial.print(radio.getRSSI());
-    Serial.println(F(" dBm"));
-
-    //print signal to noise ratio
-    Serial.print(F("LR2021 SNR: "));
-    Serial.print(radio.getSNR());
-    Serial.println(F(" dB"));
-}
-
 int Transceiver::init_lr2021_lora(int frequency, int bandwidth, int spreadingFactor, int codingRate, int power) {
     radio = new Module(NSS, IRQ, NRST, BUSY);
-    Serial.begin(9600);
 
     transmittedFlag = false;
     receivedFlag = false;
@@ -78,62 +71,6 @@ int Transceiver::start_listen_irq() {
     return RADIOLIB_ERR_NONE;
 }
 
-int Transceiver::transmit_str(String message) {
-    transmitting = true;
-
-    if(!message.length() > 255)
-    {
-        //transmit string header + message
-        transmissionState = radio.startTransmit((char)(strHeader) + message);
-    }
-    else
-    {
-        Serial.print("Message too long, 255 characters max");
-        return RADIOLIB_ERR_PACKET_TOO_LONG;
-    }
-    return RADIOLIB_ERR_NONE;
-}
-
-int Transceiver::transmit_loc(byte data[]) {
-    transmitting = true;
-
-    if(!sizeof(data) > 255)
-    {
-        //transmit location header + data
-        byte out[sizeof(data) + 1];
-        memcpy(out + 1, data, sizeof(data));
-        out[0] = locHeader;
-        
-        transmissionState = radio.startTransmit(out, sizeof(out));
-    }
-    else
-    {
-        Serial.print("Data too long, 255 bytes max");
-        return RADIOLIB_ERR_PACKET_TOO_LONG;
-    }
-    return RADIOLIB_ERR_NONE;
-}
-
-int Transceiver::transmit_sens(byte data[]) {
-    transmitting = true;
-
-    if(!sizeof(data) > 255)
-    {
-        //transmit sensor header + data
-        byte out[sizeof(data) + 1];
-        memcpy(out + 1, data, sizeof(data));
-        out[0] = locHeader;
-        
-        transmissionState = radio.startTransmit(out, sizeof(out));
-    }
-    else
-    {
-        Serial.print("Data too long, 255 bytes max");
-        return RADIOLIB_ERR_PACKET_TOO_LONG;
-    }
-    return RADIOLIB_ERR_NONE;
-}
-
 int Transceiver::receive_irq() {
     if(receivedFlag) //check for received data
     {
@@ -146,39 +83,13 @@ int Transceiver::receive_irq() {
 
         if(state == RADIOLIB_ERR_NONE)
         {
+            if(numBytes < 17)
+            {
+                return RADIOLIB_ERR_PACKET_TOO_SHORT;
+            }
             Serial.println(F("LR2021 Received packet! Type: "));
             
-            if(byteArr[0] == strHeader) //check for string message
-            {
-                Serial.println(F("String"));
-
-                //convert rest of byte to string
-                int n = sizeof(byteArr);
-                char charBuf[n];
-                memcpy(charBuf, byteArr + 1, n - 1);
-                charBuf[n - 1] = '\0';
-
-                String temp = String(charBuf);
-                strBuffer.push_back(std::move(temp));
-                
-                Transceiver::printStats();
-            }
-            else if (byteArr[0] == locHeader) //check for location data
-            {
-                Serial.println(F("Location data"));
-
-                locBuffer.insert(locBuffer.end(), byteArr, byteArr + sizeof(byteArr));
-
-                Transceiver::printStats();
-            }
-            else if(byteArr[0] == sensHeader) //check for sensor data
-            {
-                Serial.println(F("Sensor data"));
-                
-                sensBuffer.insert(sensBuffer.end(), byteArr, byteArr + sizeof(byteArr));
-
-                Transceiver::printStats();
-            }
+            //decryption and rxQueue stuff goes here
         }
         else if (state == RADIOLIB_ERR_CRC_MISMATCH)
         {
@@ -211,13 +122,12 @@ int Transceiver::clean_irq() {
         {
             Serial.print("Failed, code ");
             Serial.println(transmissionState);
-            return transmissionState;
         }
 
         radio.finishTransmit(); //clean up after transmission
-
         Transceiver::start_listen_irq();
-
-        return RADIOLIB_ERR_NONE;
+        
+        return transmissionState;
     }
+    return RADIOLIB_ERR_NONE;
 }
