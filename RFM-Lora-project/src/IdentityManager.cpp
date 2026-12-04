@@ -24,7 +24,7 @@ int IdentityManager::hardwareRng(void* ctx, unsigned char* output, size_t len) {
     return 0;
 }
 
-void IdentityManager::initIdentity(const char* newCallsign, bool forceReset) {
+void IdentityManager::initIdentity(const char* newCallsign = "Node", bool forceReset = false) {
     //create NVS memory folder for self identity
     Preferences prefs;
     prefs.begin("radio_id", false);

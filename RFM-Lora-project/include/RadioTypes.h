@@ -14,7 +14,7 @@ enum class PacketType : uint8_t {
 
 //different types of payloads
 struct TextPayload {
-    char text;
+    char text[210];
 };
 
 struct LocationPayload {
@@ -32,8 +32,8 @@ struct SensorPayload {
 };
 
 struct AnnouncePayload {
-    uint8_t publicKey;
-    char callsign;
+    uint8_t publicKey[32];
+    char callsign[16];
 };
 
 //full packet structure

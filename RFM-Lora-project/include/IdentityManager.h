@@ -1,6 +1,7 @@
 #ifndef IDENTITYMANAGER_H
 #define IDENTITYMANAGER_H
 
+#include <Arduino.h>
 #include <Preferences.h>
 #include <SD.h>
 #include <vector>
@@ -32,7 +33,7 @@ class IdentityManager {
 
         static int hardwareRng(void* ctx, unsigned char* output, size_t len);
 
-        static void initIdentity(const char* newCallsign, bool forceReset); //take stored identity from NVS flash to ram, or create new identity
+        static void initIdentity(const char* newCallsign = "Node", bool forceReset = false); //take stored identity from NVS flash to ram, or create new identity
         static void generateNewKeypair(); //generate new encryption keys to the ram identity
         static uint64_t deriveNodeId(const uint8_t pubKey[32]); //generate node id from public key
 
