@@ -69,3 +69,5 @@ class Homescreen : public App {
         void render() override;
         void handleInput(const KeyInput& input) override;
 };
+
+#endif
