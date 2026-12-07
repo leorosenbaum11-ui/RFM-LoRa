@@ -13,11 +13,17 @@ QueueHandle_t rxQueue = nullptr;
 PinExtender extend;
 LGFX tft;
 
-//apps
-RadioApp radioApp(tft);
-
 //screen and sd spi
 SPIClass sdSPI(HSPI);
+
+//apps
+RadioApp radioApp(tft);
+LocationApp locationApp(tft);
+SensorApp sensorApp(tft);
+ContactsApp contactsApp(tft);
+NetworkApp networkApp(tft);
+SettingsApp settingsApp(tft);
+Homescreen homescreenApp(tft, &radioApp, &locationApp, &sensorApp, &contactsApp, &networkApp, &settingsApp);
 
 //radio processes go one core 1, everything else goes on core 0
 void core0(void *pvParameters);
@@ -61,7 +67,7 @@ void loop() {
 }
 
 void core0(void *pvParameters) {
-    //init pin extender and screen on core 0
+    //init pin extender and screen
     extend.init_extender();
     extend.resetScreen();
     
@@ -71,6 +77,7 @@ void core0(void *pvParameters) {
     tft.setBrightness(128);
     tft.setColorDepth(16);
 
+    //set up SD card
     sdSPI.begin(19, 17, 18, 6);
     if(SD.begin(6, sdSPI))
     {
@@ -80,5 +87,42 @@ void core0(void *pvParameters) {
     else
     {
         Serial.println("SD Card mount failed");
+    }
+
+    //core 0 loop
+    for(;;)
+    {
+        //handle keypresses
+        KeyInput key;
+        while (Keyboard::pollEvent(key))
+        {
+            //global shortcuts
+            if (key.key == 0x1B && App::activeApp != &homescreenApp) //esc key
+            {
+                App::switchApp(&homescreenApp);; //returns to homescreen
+            }
+            else if (key.key == 0x06 && App::activeApp != &homescreenApp) //left macro
+            {
+                App::activeApp->prevState();
+            }
+            else if (key.key == 0x07 && App::activeApp != &homescreenApp) //right macro
+            {
+                App::activeApp->nextState();
+            }
+            else if (App::activeApp != nullptr)
+            {
+                //let active app have access to key presses if it is not a global shortcut
+                App::activeApp->handleInput(key);
+            }
+        }
+
+        //update and render activeApp
+        if (App::activeApp != nullptr)
+        {
+            App::activeApp->update();
+            App::activeApp->render();
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(15));
     }
 }

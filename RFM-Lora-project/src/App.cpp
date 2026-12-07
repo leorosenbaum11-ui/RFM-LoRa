@@ -1,6 +1,16 @@
 #include "App.h"
 
+inline App* App::activeApp = nullptr;
+
 //app methods
+void App::switchApp(App* newApp) {
+    if (newApp != nullptr && activeApp != newApp)
+    {
+        activeApp = newApp;
+        activeApp->onEnter();
+    }
+}
+
 void App::setState(AppState newState) {
     if (currentState != newState)
     {
@@ -9,31 +19,39 @@ void App::setState(AppState newState) {
     }
 }
 
+void App::nextState() {
+    uint8_t next = (static_cast<uint8_t>(currentState) + 1) % static_cast<uint8_t>(AppState::COUNT);
+    setState(static_cast<AppState>(next));
+}
+
+void App::prevState() {
+    uint8_t total = static_cast<uint8_t>(AppState::COUNT);
+    uint8_t prev = (static_cast<uint8_t>(currentState) + total - 1) % total;
+    setState(static_cast<AppState>(prev));
+}
+
 //Homescreen methods
 void Homescreen::onEnter() {
     tft.fillScreen(TFT_BLACK);
     redraw = true;
 }
 
-void Homescreen::update() {
-    bool leftPressed = false; //replace with keyboard left pressed
-    bool rightPressed = false; //replace with keyboard right pressed
-    bool enterPressed = false; //replace with keyboard enter pressed
-    
-    if (leftPressed) 
+void Homescreen::handleInput(const KeyInput& input) {
+    if (input.key == 0x03) 
     {
-        selectedApp = (selectedApp == 0) ? (TOTAL - 1) : (selectedApp - 1);
+        selectedIndex = (selectedIndex == 0) ? (TOTAL - 1) : (selectedIndex - 1);
         redraw = true;
     }
-    if (rightPressed)
+    if (input.key == 0x04)
     {
-        selectedApp = (selectedApp + 1) % TOTAL;
+        selectedIndex = (selectedIndex + 1) % TOTAL;
         redraw = true;
     }
 
-    if (enterPressed)
+    if (input.key == '\n')
     {
-        //open selectedApp
+        //if enter pressed, open selected app
+        App::switchApp(apps[selectedIndex]);
     }
 }
 
@@ -57,7 +75,7 @@ void Homescreen::render() {
             int32_t x = PADDING + (col * (appWidth + PADDING));
             int32_t y = PADDING + (row * (appHeight + PADDING));
 
-            uint16_t fillColor = (index == selectedApp) ? TFT_GRAY : TFT_BLACK;
+            uint16_t fillColor = (index == selectedIndex) ? TFT_GRAY : TFT_BLACK;
             uint16_t borderColor = TFT_GOLDENROD;
 
             tft.fillRoundRect(x, y, appWidth, appHeight, 6, borderColor);

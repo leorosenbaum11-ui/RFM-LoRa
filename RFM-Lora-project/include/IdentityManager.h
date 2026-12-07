@@ -36,6 +36,7 @@ class IdentityManager {
         static void initIdentity(const char* newCallsign = "Node", bool forceReset = false); //take stored identity from NVS flash to ram, or create new identity
         static void generateNewKeypair(); //generate new encryption keys to the ram identity
         static uint64_t deriveNodeId(const uint8_t pubKey[32]); //generate node id from public key
+        static bool addOrUpdateContact(uint64_t id, const uint8_t pubKey[32], const char* name);
 
         static void loadContactsFromSD();
         static bool saveContactsToSD();

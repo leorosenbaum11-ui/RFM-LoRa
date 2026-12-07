@@ -1,5 +1,10 @@
 #include "IdentityManager.h"
 
+uint8_t IdentityManager::myPrivateKey[32] = {0};
+uint8_t IdentityManager::myPublicKey[32] = {0};
+uint64_t IdentityManager::myNodeId = 0;
+char IdentityManager::myCallsign[16] = {0};
+std::vector<Contact> IdentityManager::contacts;
 SemaphoreHandle_t IdentityManager::contactsMutex = nullptr;
 
 bool IdentityManager::getPublicKeyForNode(uint64_t id, uint8_t outPubKey[32]) {
@@ -79,6 +84,41 @@ uint64_t IdentityManager::deriveNodeId(const uint8_t pubKey[32]) {
     uint64_t id = 0;
     memcpy(&id, hash, 8);
     return id;
+}
+
+bool IdentityManager::addOrUpdateContact(uint64_t id, const uint8_t pubKey[32], const char* name) {
+    if(contactsMutex) xSemaphoreTake(contactsMutex, portMAX_DELAY);
+
+    bool found = false;
+    //check if contact already exists by nodeId
+    for (auto& c : contacts)
+    {
+        if (c.nodeId == id)
+        {
+            memcpy(c.publicKey, pubKey, 32);
+            strncpy(c.callsign, name, sizeof(c.callsign) - 1);
+            c.callsign[sizeof(c.callsign) - 1] = '\0';
+            found = true;
+            break;
+        }
+    }
+
+    //if it doesnt exists, create new contact
+    if (!found)
+    {
+        Contact newC;
+        newC.nodeId = id;
+        memcpy(newC.publicKey, pubKey, 32);
+        strncpy(newC.callsign, name, sizeof(newC.callsign) - 1);
+        newC.callsign[sizeof(newC.callsign) - 1] = '\0';
+        contacts.push_back(newC);
+
+    }
+    
+    if(contactsMutex) xSemaphoreGive(contactsMutex);
+
+    //push to SD
+    return saveContactsToSD();
 }
 
 void IdentityManager::loadContactsFromSD() {

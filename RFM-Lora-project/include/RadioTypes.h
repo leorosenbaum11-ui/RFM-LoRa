@@ -43,7 +43,7 @@ struct IncomingPacket {
     float rssi;
     float snr;
 
-    //union so only one type can be sent
+    //union so only how much memory from one type is used
     union {
         TextPayload text;
         LocationPayload loc;
