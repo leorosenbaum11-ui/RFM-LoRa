@@ -37,6 +37,8 @@ class IdentityManager {
         static void generateNewKeypair(); //generate new encryption keys to the ram identity
         static uint64_t deriveNodeId(const uint8_t pubKey[32]); //generate node id from public key
         static bool addOrUpdateContact(uint64_t id, const uint8_t pubKey[32], const char* name);
+        static void updateCallsignOnly(const char* newName);
+        static bool deleteContactAt(size_t index);
 
         static void loadContactsFromSD();
         static bool saveContactsToSD();

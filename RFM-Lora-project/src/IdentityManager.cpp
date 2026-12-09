@@ -121,6 +121,33 @@ bool IdentityManager::addOrUpdateContact(uint64_t id, const uint8_t pubKey[32], 
     return saveContactsToSD();
 }
 
+void IdentityManager::updateCallsignOnly(const char* newName) {
+    if (contactsMutex) xSemaphoreTake(contactsMutex, portMAX_DELAY);
+
+    strncpy(myCallsign, newName, sizeof(myCallsign) - 1);
+    myCallsign[sizeof(myCallsign) - 1] = '\0';
+
+    Preferences prefs;
+    prefs.begin("radio_id", false);
+    prefs.putString("name", myCallsign);
+    prefs.end();
+    if (contactsMutex) xSemaphoreGive(contactsMutex);
+}
+
+bool IdentityManager::deleteContactAt(size_t index) {
+    if (contactsMutex) xSemaphoreTake(contactsMutex, portMAX_DELAY);
+
+    if (index >= contacts.size())
+    {
+        if (contactsMutex) xSemaphoreGive(contactsMutex);
+        return false;
+    }
+
+    contacts.erase(contacts.begin() + index);
+    if (contactsMutex) xSemaphoreGive(contactsMutex);
+    return saveContactsToSD();
+}
+
 void IdentityManager::loadContactsFromSD() {
     //clear current vector
     contacts.clear();
