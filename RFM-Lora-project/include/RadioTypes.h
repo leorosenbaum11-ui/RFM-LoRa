@@ -50,6 +50,22 @@ struct IncomingPacket {
         SensorPayload sens;
         AnnouncePayload announce;
     } data;
+
+    IncomingPacket() {}
+};
+
+struct OutgoingPacket {
+    PacketType type;
+    uint64_t destNodeId; //0xFFFFFFFFFFFFFFFFULL for broadcast
+
+    union {
+        TextPayload text;
+        LocationPayload loc;
+        SensorPayload sens;
+        //no payload needed for announce since it uses your own data no matter what
+    } data;
+
+    OutgoingPacket() {}
 };
 
 #endif

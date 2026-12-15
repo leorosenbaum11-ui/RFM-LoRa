@@ -7,9 +7,8 @@
 #include "Keyboard.h"
 #include <vector>
 
-extern QueueHandle_t strQueue;
-extern QueueHandle_t locQueue;
-extern QueueHandle_t sensQueue;
+extern QueueHandle_t rxQueue;
+extern QueueHandle_t txQueue;
 
 enum class AppState {
     OPEN = 0, //opening screen, or homescreen

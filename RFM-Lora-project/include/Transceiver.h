@@ -8,8 +8,9 @@
 #include "IdentityManager.h"
 #include "CryptoEngine.h"
 
+//queues for data to go from core to core
 extern QueueHandle_t rxQueue;
-//queue for received data to go to core 0
+extern QueueHandle_t txQueue;
 
 class Transceiver {
     private:
@@ -49,7 +50,8 @@ class Transceiver {
         static int transmitSensor(const SensorPayload& sens, uint64_t destId = BROADCAST_ID);
         static int transmitAnnounce();
 
-        static int receive_irq(); //receive check, place in core 1 loop, decrypts and places in struct that goes to core 0
+        static void process_tx_queue(); //drain transmission requests from apps and send the required packet type
+        static int receive_irq(); //receive check, place in core 1 loop, decrypts data and places in rxQueue
         static int clean_irq(); //clean up finished transmission, place in core 1 loop
 };
 

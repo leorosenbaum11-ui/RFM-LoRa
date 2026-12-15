@@ -220,6 +220,38 @@ int Transceiver::transmitAnnounce() {
     return transmitRawAsync(packet, sizeof(packet));
 }
 
+void Transceiver::process_tx_queue() {
+    //wait until finished transmitting
+    if (transmitting) return;
+
+    OutgoingPacket pkt;
+    if (xQueueReceive(txQueue, &pkt, 0) == pdTRUE)
+    {
+        switch (pkt.type)
+        {
+            case PacketType::OPEN_TEXT:
+                transmitOpenText(pkt.data.text.text);
+                break;
+
+            case PacketType::ENCRYPTED_TEXT:
+                transmitEncryptText(pkt.destNodeId, pkt.data.text.text);
+                break;
+
+            case PacketType::LOCATION:
+                transmitLocation(pkt.data.loc, pkt.destNodeId);
+                break;
+
+            case PacketType::SENSOR:
+                transmitSensor(pkt.data.sens, pkt.destNodeId);
+                break;
+
+            case PacketType::ANNOUNCE:
+                transmitAnnounce();
+                break;
+        }
+    }
+}
+
 int Transceiver::receive_irq() {
     //check for packet received
     if (!receivedFlag)

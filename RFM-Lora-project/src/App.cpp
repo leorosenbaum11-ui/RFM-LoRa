@@ -37,18 +37,18 @@ void Homescreen::onEnter() {
 }
 
 void Homescreen::handleInput(const KeyInput& input) {
-    if (input.key == 0x03) 
+    if (input.key == 0x03) //left arrow
     {
         selectedIndex = (selectedIndex == 0) ? (TOTAL - 1) : (selectedIndex - 1);
         redraw = true;
     }
-    if (input.key == 0x04)
+    if (input.key == 0x04) //right arrow
     {
         selectedIndex = (selectedIndex + 1) % TOTAL;
         redraw = true;
     }
 
-    if (input.key == '\n')
+    if (input.key == '\n') //enter
     {
         //if enter pressed, open selected app
         App::switchApp(apps[selectedIndex]);
@@ -75,8 +75,8 @@ void Homescreen::render() {
             int32_t x = PADDING + (col * (appWidth + PADDING));
             int32_t y = PADDING + (row * (appHeight + PADDING));
 
-            uint16_t fillColor = (index == selectedIndex) ? TFT_GRAY : TFT_BLACK;
-            uint16_t borderColor = TFT_GOLDENROD;
+            uint16_t fillColor = (index == selectedIndex) ? TFT_GOLDENROD : TFT_BLACK;
+            uint16_t borderColor = (index == selectedIndex) ? TFT_BLACK : TFT_GOLDENROD;
 
             tft.fillRoundRect(x, y, appWidth, appHeight, 6, borderColor);
             tft.fillRoundRect(x + 2, y + 2, appWidth - 4, appHeight - 4, 6, fillColor);

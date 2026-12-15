@@ -5,9 +5,11 @@
 #include "App.h"
 #include <SD.h>
 #include "IdentityManager.h"
+#include "ContactsApp.h"
 
-//queue
+//queues
 QueueHandle_t rxQueue = nullptr;
+QueueHandle_t txQueue = nullptr;
 
 //hardware classes
 PinExtender extend;
@@ -16,7 +18,7 @@ LGFX tft;
 //screen and sd spi
 SPIClass sdSPI(HSPI);
 
-//apps
+//apps, TDL
 RadioApp radioApp(tft);
 LocationApp locationApp(tft);
 SensorApp sensorApp(tft);
@@ -30,17 +32,20 @@ void core0(void *pvParameters);
 
 void setup() {
     Serial.begin(9600);
-    //set up queue for data pipeline from core 1 to core 0
+    
+    //semaphore mutex for crash safety
     IdentityManager::contactsMutex = xSemaphoreCreateMutex();
     if (IdentityManager::contactsMutex == nullptr)
     {
         Serial.println("failed to create contactsMutex");
     }
 
-    rxQueue = xQueueCreate(50, 256);
+    //set up queue for data pipeline from core to core
+    rxQueue = xQueueCreate(50, sizeof(IncomingPacket));
+    txQueue = xQueueCreate(10, sizeof(OutgoingPacket));
     if (rxQueue == nullptr)
     {
-        Serial.println("failed, out of memory");
+        Serial.println("failed to create queues, out of memory");
     }
 
     IdentityManager::initIdentity("Node", false);
@@ -62,6 +67,7 @@ void setup() {
 void loop() {
     Transceiver::receive_irq();
     Transceiver::clean_irq();
+    Transceiver::process_tx_queue();
 
     vTaskDelay(pdMS_TO_TICKS(1));
 }
@@ -116,10 +122,25 @@ void core0(void *pvParameters) {
             }
         }
 
-        //update and render activeApp
+        IncomingPacket pkt;
+        while (xQueueReceive(rxQueue, &pkt, 0) == pdTRUE)
+        {
+            switch (pkt.type)
+            {
+                case PacketType::ANNOUNCE:
+                    contactsApp.onAnnounceReceived(pkt.srcNodeId, pkt.data.announce);
+                    break;
+            }
+        }
+
+        //handle app background tasks
+        contactsApp.update(); //run announce packet broadcast timer
+        locationApp.update(); //run gps broadcast timer
+        sensorApp.update(); //run sensor data broadcast timer
+
+        //render activeApp
         if (App::activeApp != nullptr)
         {
-            App::activeApp->update();
             App::activeApp->render();
         }
 
